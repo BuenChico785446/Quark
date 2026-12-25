@@ -66,7 +66,8 @@ public class DoubleDoors extends Feature {
 		IBlockState state = world.getBlockState(event.getPos());
 		Block block = state.getBlock();
 
-		if (!(block instanceof BlockDoor))
+		// MalisisDoors pairs its own doors.
+		if (!(block instanceof BlockDoor) || block.getRegistryName().getNamespace().equals("malisisdoors"))
 			return;
 
 		IBlockState actualState = state.getActualState(world, event.getPos());
@@ -89,11 +90,6 @@ public class DoubleDoors extends Feature {
 	@Override
 	public boolean hasSubscriptions() {
 		return true;
-	}
-
-	@Override
-	public String[] getIncompatibleMods() {
-		return new String[] { "malisisdoors" };
 	}
 
 }

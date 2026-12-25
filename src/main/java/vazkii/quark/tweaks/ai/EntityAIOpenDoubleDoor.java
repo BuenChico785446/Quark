@@ -16,6 +16,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.ai.EntityAIDoorInteract;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 
 public class EntityAIOpenDoubleDoor extends EntityAIDoorInteract {
@@ -26,6 +27,33 @@ public class EntityAIOpenDoubleDoor extends EntityAIDoorInteract {
 		super(living);
 		entity = living;
 		closeDoor = shouldClose;
+	}
+
+	// MC-97042: between two doors in a row, the vanilla pick is the one behind the villager.
+	@Override
+	public boolean shouldExecute() {
+		if (!super.shouldExecute())
+			return false;
+
+		AxisAlignedBB reach = entity.getEntityBoundingBox().grow(0.05, 0, 0.05);
+		if (isBlocking(doorPosition, reach))
+			return true;
+
+		BlockPos head = new BlockPos(entity).up();
+		for (BlockPos pos : BlockPos.getAllInBox(head.add(-1, 0, -1), head.add(1, 0, 1))) {
+			if (isBlocking(pos, reach)) {
+				doorPosition = pos;
+				doorBlock = (BlockDoor) entity.world.getBlockState(pos).getBlock();
+				break;
+			}
+		}
+		return true;
+	}
+
+	private boolean isBlocking(BlockPos pos, AxisAlignedBB reach) {
+		IBlockState state = entity.world.getBlockState(pos);
+		return state.getBlock() instanceof BlockDoor && state.getMaterial() == Material.WOOD && !BlockDoor.isOpen(entity.world, pos)
+				&& state.getBoundingBox(entity.world, pos).offset(pos).intersects(reach);
 	}
 
 	@Override
