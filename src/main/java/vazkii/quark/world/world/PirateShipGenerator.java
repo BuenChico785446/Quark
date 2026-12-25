@@ -106,6 +106,7 @@ public class PirateShipGenerator implements IWorldGenerator {
 			switch (tokens[0]) {
 			case "captain_pirate":
 				pirate = new EntityPirate(world);
+				pirate.setCaptain(true);
 				pirate.setPosition(dataPos.getX() + 0.5, dataPos.getY(), dataPos.getZ() + 0.5);
 				pirate.setItemStackToSlot(EntityEquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
 				pirate.setItemStackToSlot(EntityEquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_SWORD));

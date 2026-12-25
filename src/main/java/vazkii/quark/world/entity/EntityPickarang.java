@@ -142,10 +142,11 @@ public class EntityPickarang extends EntityThrowable {
 						owner.getAttributeMap().removeAttributeModifiers(modifiers);
 					} else {
 						AttributeMap map = new AttributeMap();
-						map.getAttributeInstance(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(1);
+						map.registerAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(1);
 						map.applyAttributeModifiers(modifiers);
 						ItemStack stack = getStack();
-						stack.attemptDamageItem(1, world.rand, null);
+						if (stack.attemptDamageItem(1, world.rand, null))
+							stack.shrink(1);
 						setStack(stack);
 						hit.attackEntityFrom(new EntityDamageSourceIndirect("player", this, this).setProjectile(),
 								(float) map.getAttributeInstance(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());

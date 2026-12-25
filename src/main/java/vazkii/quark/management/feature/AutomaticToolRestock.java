@@ -132,7 +132,7 @@ public class AutomaticToolRestock extends Feature {
 	}
 
 	private void switchItems(EntityPlayer player, int slot1, int slot2) {
-		int size = player.inventory.mainInventory.size();
+		int size = player.inventory.getSizeInventory(); // includes the offhand
 		if (slot1 >= size || slot2 >= size)
 			return;
 

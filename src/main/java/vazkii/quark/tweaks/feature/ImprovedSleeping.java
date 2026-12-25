@@ -77,10 +77,12 @@ public class ImprovedSleeping extends Feature {
 		int legitPlayers = counts.getLeft();
 		int sleepingPlayers = counts.getRight();
 
-		int reqPlayers = (int) (percentReq / 100f * legitPlayers);
-
-		boolean everybody = (legitPlayers > 0 && ((float) sleepingPlayers / reqPlayers) >= 1);
+		boolean everybody = legitPlayers > 0 && sleepingPlayers >= getRequiredPlayers(legitPlayers);
 		return everybody ? 2 : 1;
+	}
+
+	private static int getRequiredPlayers(int legitPlayers) {
+		return Math.max((int) (percentReq / 100F * legitPlayers), 1);
 	}
 
 	public static void whenNightPasses(WorldServer world) {
@@ -118,7 +120,9 @@ public class ImprovedSleeping extends Feature {
 
 		ITextComponent hoverText = new TextComponentTranslation(isDay ? "quarkmisc.nappingListHeader" : "quarkmisc.sleepingListHeader", sleepingList);
 
-		ITextComponent sibling = new TextComponentString("(" + sleepingPlayers.size() + "/" + sleepingPlayers.size() + ")");
+		int requiredPlayers = getRequiredPlayers(sleepingPlayers.size() + nonSleepingPlayers.size());
+
+		ITextComponent sibling = new TextComponentString("(" + sleepingPlayers.size() + "/" + requiredPlayers + ")");
 		sibling.getStyle().setHoverEvent(new HoverEvent(Action.SHOW_TEXT, hoverText.createCopy()));
 
 
@@ -193,7 +197,7 @@ public class ImprovedSleeping extends Feature {
 		if ((!newSleepingPlayers.isEmpty() || !wasSleepingPlayers.isEmpty()) && world.playerEntities.size() != 1) {
 			boolean isDay = world.getCelestialAngle(0F) < 0.5;
 
-			int requiredPlayers = Math.max((int) Math.ceil((legitPlayers * percentReq / 100F)), 0);
+			int requiredPlayers = getRequiredPlayers(legitPlayers);
 
 			ITextComponent sibling = new TextComponentString("(" + sleepingPlayers.size() + "/" + requiredPlayers + ")");
 

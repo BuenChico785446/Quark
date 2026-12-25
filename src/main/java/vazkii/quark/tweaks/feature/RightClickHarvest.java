@@ -116,7 +116,7 @@ public class RightClickHarvest extends Feature {
 		}
 	}
 
-	private static void replant(World world, BlockPos pos, BlockStack inWorld, EntityPlayer player) {
+	private static boolean replant(World world, BlockPos pos, BlockStack inWorld, EntityPlayer player) {
 		ItemStack mainHand = player.getHeldItemMainhand();
 		boolean isHoe = !mainHand.isEmpty() && mainHand.getItem() instanceof ItemHoe;
 
@@ -125,14 +125,12 @@ public class RightClickHarvest extends Feature {
 		int fortune = HoeSickle.canFortuneApply(Enchantments.FORTUNE, mainHand) && isHoe ?
 				EnchantmentHelper.getEnchantmentLevel(Enchantments.FORTUNE, mainHand) : 0;
 
-		boolean seedNotNull = true;
-		if (inWorld.getBlock() instanceof BlockCrops) {
+		if (harvestRequiresSeed && inWorld.getBlock() instanceof BlockCrops) {
 			Item seed = ((BlockCrops) inWorld.getBlock()).getSeed();
-			seedNotNull = seed != null && seed != Items.AIR;
-		}
-		if (harvestRequiresSeed && !seedNotNull) {
-			Quark.LOG.info("Crop definition {},{} has no seed, not harvesting.", inWorld, newBlock);
-			return;
+			if (seed == null || seed == Items.AIR) {
+				Quark.LOG.info("Crop definition {},{} has no seed, not harvesting.", inWorld, newBlock);
+				return false;
+			}
 		}
 
 		inWorld.getBlock().getDrops(drops, world, pos, inWorld.getState(), fortune);
@@ -149,19 +147,17 @@ public class RightClickHarvest extends Feature {
 
 		ForgeEventFactory.fireBlockHarvesting(drops, world, pos, inWorld.getState(), fortune, 1.0F, false, player);
 
-		if (seedNotNull) {
-			if (!world.isRemote) {
-				world.playEvent(2001, pos, Block.getStateId(newBlock.getState()));
-				world.setBlockState(pos, newBlock.getState());
-				for (ItemStack stack : drops) {
-					EntityItem entityItem = new EntityItem(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
-					entityItem.setPickupDelay(10);
-					world.spawnEntity(entityItem);
-				}
+		if (!world.isRemote) {
+			world.playEvent(2001, pos, Block.getStateId(newBlock.getState()));
+			world.setBlockState(pos, newBlock.getState());
+			for (ItemStack stack : drops) {
+				EntityItem entityItem = new EntityItem(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+				entityItem.setPickupDelay(10);
+				world.spawnEntity(entityItem);
 			}
-		} else {
-			Quark.LOG.warn("Crop definition {},{} does not work! Couldn't find a seed definition.", inWorld, newBlock);
 		}
+
+		return true;
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -184,10 +180,8 @@ public class RightClickHarvest extends Feature {
 				BlockPos pos = event.getPos().add(x, 0, z);
 
 				BlockStack worldBlock = BlockStack.getStackFromPos(event.getWorld(), pos);
-				if (crops.containsKey(worldBlock)) {
-					replant(event.getWorld(), pos, worldBlock, event.getEntityPlayer());
+				if (crops.containsKey(worldBlock) && replant(event.getWorld(), pos, worldBlock, event.getEntityPlayer()))
 					harvests++;
-				}
 			}
 		}
 

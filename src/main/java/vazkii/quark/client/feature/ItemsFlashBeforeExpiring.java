@@ -50,10 +50,10 @@ public class ItemsFlashBeforeExpiring extends Feature {
 		else {
 			int prev = AGE_MAP.get(item);
 
-			if (age != prev && age != prev + 1) {
+			if (age != prev && age != prev + 1)
 				anyChange = true;
-			} else
-				AGE_MAP.put(item, age);
+
+			AGE_MAP.put(item, age);
 		}
 
 		if (!LIFESPAN_MAP.containsKey(item))
@@ -63,6 +63,7 @@ public class ItemsFlashBeforeExpiring extends Feature {
 
 			if (lifespan != prev) {
 				anyChange = true;
+				LIFESPAN_MAP.put(item, lifespan);
 			}
 		}
 

@@ -49,7 +49,7 @@ public class EntityFrog extends EntityAnimal {
 	public int spawnCd = -1;
 	public int spawnChain = 30;
 
-	private static int lightningCooldown;
+	private int lightningCooldown;
 
 	public boolean isDuplicate;
 
@@ -170,7 +170,7 @@ public class EntityFrog extends EntityAnimal {
 				.applyModifier(new AttributeModifier("Lightning Bonus", 1, 1));
 		float sizeModifier = Math.min(getSizeModifier() * 2, 16);
 		this.dataManager.set(SIZE_MODIFIER, sizeModifier);
-		setSize(0.9f * sizeModifier, 0.5f * sizeModifier);
+		setSize(0.65f * sizeModifier, 0.5f * sizeModifier);
 
 		lightningCooldown = 100;
 	}

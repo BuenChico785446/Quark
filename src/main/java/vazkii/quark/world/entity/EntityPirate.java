@@ -41,6 +41,10 @@ public class EntityPirate extends EntitySkeleton {
 	
 	public void setCaptain(boolean captain) {
 		this.captain = captain;
+		if (captain) {
+			getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(60);
+			setHealth(getMaxHealth());
+		}
 	}
 	
 	public boolean isCaptain() {
@@ -79,14 +83,6 @@ public class EntityPirate extends EntitySkeleton {
 
 			parrot.setPosition(posX + x, posY + getMountedYOffset(), posZ + z);
 		}
-	}
-	
-	@Override
-	protected void applyEntityAttributes() {
-		super.applyEntityAttributes();
-
-		if (captain)
-			getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(60);
 	}
 	
 }

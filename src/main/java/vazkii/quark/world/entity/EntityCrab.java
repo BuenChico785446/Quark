@@ -50,7 +50,7 @@ public class EntityCrab extends EntityAnimal {
 
 	private static final Set<Item> TEMPTATION_ITEMS = Sets.newHashSet(Items.WHEAT, Items.FISH, Items.CHICKEN);
 
-	private static int lightningCooldown;
+	private int lightningCooldown;
 
     private boolean crabRave;
     private BlockPos jukeboxPosition;
@@ -225,7 +225,7 @@ public class EntityCrab extends EntityAnimal {
 		if (compound.hasKey("EnemyCrabRating")) {
 			float sizeModifier = compound.getFloat("EnemyCrabRating");
 			dataManager.set(SIZE_MODIFIER, sizeModifier);
-			setSize(0.5f * sizeModifier, 0.9f * sizeModifier);
+			setSize(0.9f * sizeModifier, 0.5f * sizeModifier);
 		}
 	}
 

@@ -94,7 +94,7 @@ public class BoatSails extends Feature {
 			Entity target = event.getEntity();
 			int id = target.getEntityId();
 			if (uninitializedStacks.containsKey(id))
-				setBanner(target, uninitializedStacks.get(id), false);
+				setBanner(target, uninitializedStacks.remove(id), false);
 		}
 	}
 
