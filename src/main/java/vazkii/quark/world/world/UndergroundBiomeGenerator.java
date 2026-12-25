@@ -35,9 +35,9 @@ public class UndergroundBiomeGenerator extends MultiChunkFeatureGenerator {
 
 	@Override
 	public void generateChunkPart(BlockPos src, Random random, int chunkX, int chunkZ, World world) {
-		int radiusX = info.minXSize + random.nextInt(info.xVariation);
-		int radiusY = info.minYSize + random.nextInt(info.yVariation);
-		int radiusZ = info.minZSize + random.nextInt(info.zVariation);
+		int radiusX = info.minXSize + random.nextInt(Math.max(info.xVariation, 1));
+		int radiusY = info.minYSize + random.nextInt(Math.max(info.yVariation, 1));
+		int radiusZ = info.minZSize + random.nextInt(Math.max(info.zVariation, 1));
 		apply(world, src, random, chunkX, chunkZ, radiusX, radiusY, radiusZ);
 	}
 
@@ -45,7 +45,7 @@ public class UndergroundBiomeGenerator extends MultiChunkFeatureGenerator {
 	public BlockPos[] getSourcesInChunk(Random random, int chunkX, int chunkZ) {
 		if (info.rarity > 0 && random.nextInt(info.rarity) == 0) {
 			return new BlockPos[] {
-				new BlockPos(chunkX * 16 + random.nextInt(16), info.minY + random.nextInt(info.maxY - info.minY), chunkZ * 16 + random.nextInt(16))
+				new BlockPos(chunkX * 16 + random.nextInt(16), info.minY + random.nextInt(Math.max(info.maxY - info.minY, 1)), chunkZ * 16 + random.nextInt(16))
 			};
 		}
 		

@@ -7,6 +7,7 @@ import net.minecraft.tileentity.TileEntityBeacon;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
+import vazkii.quark.base.Quark;
 
 import java.util.Arrays;
 import java.util.List;
@@ -80,6 +81,11 @@ public final class BeaconReplacementHandler {
 				return null;
 			
 			Block block = Block.getBlockFromName(tokens[0]);
+			if (block == null && !tokens[0].isEmpty()) { // only an empty name means any block
+				Quark.LOG.warn("Unknown block '{}' in beacon replacement '{}'", tokens[0], s);
+				return null;
+			}
+
 			int meta = MathHelper.getInt(tokens[1], -1);
 			int layer = MathHelper.getInt(tokens[2], -1);
 			int effect = MathHelper.getInt(tokens[3], layer == 2 || layer == 3 ? 0 : -1);

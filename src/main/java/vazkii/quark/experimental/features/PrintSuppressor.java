@@ -29,7 +29,7 @@ public class PrintSuppressor extends Feature {
 
 	@Override
 	public void postInit() {
-		Quark.LOG.warn("Quark print suppression is enabled. Important info might be missing. Suppressing STDOUT=%b, STDERR=%b", suppressOut, suppressErr);
+		Quark.LOG.warn("Quark print suppression is enabled. Important info might be missing. Suppressing STDOUT={}, STDERR={}", suppressOut, suppressErr);
 
 		if (suppressOut)
 			oppressFreedomOfSpeech(System::setOut);

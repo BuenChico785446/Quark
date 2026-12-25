@@ -28,7 +28,7 @@ public class MetalButtons extends Feature {
 			RecipeHandler.addShapelessOreDictRecipe(ProxyRegistry.newStack(iron_button, 1), "buttonWood", "ingotIron");
 		}
 		
-		if (enableIron) {
+		if (enableGold) {
 			gold_button = new BlockMetalButton("gold", 4);
 			RecipeHandler.addShapelessOreDictRecipe(ProxyRegistry.newStack(gold_button, 1), ProxyRegistry.newStack(Blocks.WOODEN_BUTTON), "ingotGold");
 			RecipeHandler.addShapelessOreDictRecipe(ProxyRegistry.newStack(gold_button, 1), "buttonWood", "ingotGold");

@@ -101,7 +101,7 @@ public class Biotite extends Feature {
 		if (generateByDragon && event.getEntityLiving() instanceof EntityDragon && !event.getEntity().getEntityWorld().isRemote) {
 			EntityDragon dragon = (EntityDragon) event.getEntity();
 
-			if (dragon.deathTicks > 0 && dragon.deathTicks % generationDelay == 0) {
+			if (dragon.deathTicks > 0 && dragon.deathTicks % Math.max(generationDelay, 1) == 0) {
 				Random rand = dragon.getEntityWorld().rand;
 				BlockPos basePos = dragon.getPosition();
 				basePos = new BlockPos(basePos.getX() - 128, 0, basePos.getZ() -128);

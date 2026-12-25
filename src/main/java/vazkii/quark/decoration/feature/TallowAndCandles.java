@@ -68,7 +68,7 @@ public class TallowAndCandles extends Feature {
 	public void onDrops(LivingDropsEvent event) {
 		EntityLivingBase e = event.getEntityLiving();
 		if (enableTallow && e instanceof EntityPig && maxDrop > 0) {
-			int drops = minDrop + e.world.rand.nextInt(maxDrop - minDrop + 1);
+			int drops = minDrop + e.world.rand.nextInt(Math.max(maxDrop - minDrop, 0) + 1);
 			if (drops > 0)
 				event.getDrops().add(new EntityItem(e.world, e.posX, e.posY, e.posZ, new ItemStack(tallow, drops)));
 		}

@@ -102,6 +102,7 @@ public class MatrixEnchanting extends Feature {
 		if (influencesArr.length != 16) {
 			Quark.LOG.error("Matrix Enchanting Influences Array isn't the right length. Defaulting to an empty one.");
 			influencesArr = new String[16];
+			Arrays.fill(influencesArr, "");
 		}
 
 		if (candleInfluences != null)
@@ -148,6 +149,8 @@ public class MatrixEnchanting extends Feature {
 
 			for (String enchStr : tokens) {
 				enchStr = enchStr.trim();
+				if (enchStr.isEmpty())
+					continue;
 
 				Enchantment ench = Enchantment.REGISTRY.getObject(new ResourceLocation(enchStr));
 				if (ench == null)

@@ -36,7 +36,7 @@ public class ClayGenerator implements IWorldGenerator {
 	public void generate(Random rand, int chunkX, int chunkZ, World world, IChunkGenerator chunkGenerator, IChunkProvider chunkProvider) {
 		for (int i = 0; i < clusterCount; i++) {
 			int x = chunkX * 16 + rand.nextInt(16);
-			int y = ClayGeneration.minHeight + rand.nextInt(ClayGeneration.maxHeight - ClayGeneration.minHeight);
+			int y = ClayGeneration.minHeight + rand.nextInt(Math.max(ClayGeneration.maxHeight - ClayGeneration.minHeight, 1));
 			int z = chunkZ * 16 + rand.nextInt(16);
 
 			generator.generate(world, rand, new BlockPos(x, y, z));

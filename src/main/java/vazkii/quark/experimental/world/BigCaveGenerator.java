@@ -26,7 +26,7 @@ public class BigCaveGenerator extends MapGenCaves {
 	@Override
 	protected void recursiveGenerate(World worldIn, int chunkX, int chunkZ, int originalX, int originalZ, @Nonnull ChunkPrimer chunkPrimerIn) {
 		int i = rand.nextInt(rand.nextInt(rand.nextInt(15) + 1) + 1);
-		rand2.setSeed(worldIn.getSeed()); // new
+		rand2.setSeed(worldIn.getSeed() ^ (chunkX * 341873128712L + chunkZ * 132897987541L)); // new
 
 		if (rand.nextInt(7) != 0)
 			i = 0;
@@ -50,7 +50,7 @@ public class BigCaveGenerator extends MapGenCaves {
 				if (rand.nextInt(10) == 0) // this value can't be changed because that would change the amount of RNG calls
 					f2 *= rand.nextFloat() * rand.nextFloat() * BiggerCaves.bigCaveSizeVariance + BiggerCaves.bigCaveSizeBase;
 
-				if (BiggerCaves.generateHugeCaves && rand2.nextInt(BiggerCaves.hugeCaveChance) == 0 && d1 < BiggerCaves.hugeCaveMaxY)
+				if (BiggerCaves.generateHugeCaves && rand2.nextInt(Math.max(BiggerCaves.hugeCaveChance, 1)) == 0 && d1 < BiggerCaves.hugeCaveMaxY)
 					f2 = BiggerCaves.hugeCaveSizeBase + rand2.nextFloat() * BiggerCaves.hugeCaveSizeVariance;
 
 				addTunnel(rand.nextLong(), originalX, originalZ, chunkPrimerIn, d0, d1, d2, f2, f, f1, 0, 0, 1.0D);

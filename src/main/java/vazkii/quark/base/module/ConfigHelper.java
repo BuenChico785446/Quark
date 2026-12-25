@@ -72,7 +72,7 @@ public class ConfigHelper {
 
 	public static double loadLegacyPropChance(String propName, String category, String oldName, String desc, double default_) {
 		double chanceValue = default_;
-		if (hasConfigKey(category, oldName)) {
+		if (hasConfigKey(oldName, category)) {
 			int value = loadPropInt(oldName, category, "", 0);
 			removeKey(oldName, category);
 			if (value <= 0)

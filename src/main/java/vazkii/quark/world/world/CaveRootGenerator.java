@@ -23,7 +23,7 @@ public class CaveRootGenerator implements IWorldGenerator {
 		for (int i = 0; i < CaveRoots.chunkAttempts; i++) {
 			int x = chunkX * 16 + 8 + random.nextInt(12) + 2;
 			int z = chunkZ * 16 + 8 + random.nextInt(12) + 2;
-			int y = random.nextInt(CaveRoots.maxY - CaveRoots.minY) + CaveRoots.minY;
+			int y = random.nextInt(Math.max(CaveRoots.maxY - CaveRoots.minY, 1)) + CaveRoots.minY;
 			
 			BlockPos pos = new BlockPos(x, y, z);
 			if (world.isAirBlock(pos)) {

@@ -13,6 +13,7 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import vazkii.arl.block.tile.TileMod;
+import vazkii.quark.base.Quark;
 import vazkii.quark.base.sounds.QuarkSounds;
 import vazkii.quark.world.feature.MonsterBoxes;
 
@@ -81,7 +82,9 @@ public class TileMonsterBox extends TileMod implements ITickable {
 			min = max;
 		}
 
-		assert pool != null;
+		if (pool == null) // chances add up to less than 1
+			return;
+
 		int mobCount = pool.minCount + world.rand.nextInt(Math.max(pool.maxCount - pool.minCount + 1, 1));
 		for (int i = 0; i < mobCount; i++) {
 			Entity e = null;
@@ -100,8 +103,10 @@ public class TileMonsterBox extends TileMod implements ITickable {
 				min_ = max;
 			}
 
+			if (e == null)
+				continue;
+
 			double motionMultiplier = 0.4;
-			assert e != null;
 			e.setPosition(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
 			e.motionX = (world.rand.nextFloat() - 0.5) * motionMultiplier;
 			e.motionY = (world.rand.nextFloat() - 0.5) * motionMultiplier;
@@ -163,8 +168,16 @@ public class TileMonsterBox extends TileMod implements ITickable {
 					}
 				}
 
-				assert mobId != null;
-				entities.put(ForgeRegistries.ENTITIES.getValue(new ResourceLocation(mobId)), mobChance);
+				if (mobId == null) { // missing the trailing semicolon
+					mobId = source.substring(start);
+					start = source.length();
+				}
+
+				EntityEntry entity = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(mobId.trim()));
+				if (entity == null)
+					Quark.LOG.warn("Unknown entity '{}' in monster box pool '{}'", mobId, source);
+				else
+					entities.put(entity, mobChance);
 			}
 		}
 	}

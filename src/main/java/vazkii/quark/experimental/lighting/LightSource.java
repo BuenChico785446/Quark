@@ -47,6 +47,12 @@ public class LightSource {
 		return world.isBlockLoaded(pos) && world.getBlockState(pos).equals(state);
 	}
 
+	// Sources in unloaded chunks or other dimensions are kept, they may become valid again.
+	public boolean isRemoved(World world) {
+		return this.world.provider.getDimension() == world.provider.getDimension()
+				&& world.isBlockLoaded(pos, false) && !world.getBlockState(pos).equals(state);
+	}
+
 	public final int manhattanDistance(BlockPos target) {
 		return Math.abs(pos.getX() - target.getX()) + Math.abs(pos.getY() - target.getY()) + Math.abs(pos.getZ() - target.getZ());
 	}

@@ -26,13 +26,17 @@ public final class ColoredLightSystem {
 		mc.gameSettings.ambientOcclusion = 0;
 
 		World world = mc.world;
-		if (world == null) {
-			lightSources.clear();
-			currentSources.clear();
+		List<LightSource> tempList;
+		synchronized (lightSources) {
+			if (world == null)
+				lightSources.clear();
+			else
+				lightSources.removeIf((src) -> src.isRemoved(world));
+
+			tempList = new ArrayList<>(lightSources);
 		}
-		
-		List<LightSource> tempList = new ArrayList<>(lightSources);
-		tempList.removeIf((src) -> src == null || !src.isValid(world));
+
+		tempList.removeIf((src) -> !src.isValid(world));
 		currentSources = tempList;
 	}
 	
@@ -102,18 +106,22 @@ public final class ColoredLightSystem {
 			return;
 		
 		World world = (World) access;
-		ListIterator<LightSource> iterator = lightSources.listIterator();
-		while (iterator.hasNext()) {
-			LightSource src = iterator.next();
-			if (src.pos.equals(pos)) {
-				if (!src.isValid(world))
-					iterator.remove();
-				else return;
-			}
-		}
-		
 		int brightness = state.getBlock().getLightValue(state, access, pos);
-		lightSources.add(new LightSource(world, pos, state, brightness));
+
+		// Called from the client and the integrated server thread.
+		synchronized (lightSources) {
+			ListIterator<LightSource> iterator = lightSources.listIterator();
+			while (iterator.hasNext()) {
+				LightSource src = iterator.next();
+				if (src.pos.equals(pos)) {
+					if (!src.isValid(world))
+						iterator.remove();
+					else return;
+				}
+			}
+
+			lightSources.add(new LightSource(world, pos, state, brightness));
+		}
 	}
 	
 }

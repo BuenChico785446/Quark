@@ -87,7 +87,9 @@ public class EndermenAntiCheese extends Feature {
 	}
 	
 	private void pickupDefense(EntityEnderman entity, EntityLivingBase target, BlockPos pos) {
-		if (entity.ticksExisted % delay != 0 && (ignoreMobGriefing || !entity.world.getGameRules().getBoolean("mobGriefing")))
+		if (entity.ticksExisted % Math.max(delay, 1) != 0)
+			return;
+		if (!ignoreMobGriefing && !entity.world.getGameRules().getBoolean("mobGriefing"))
 			return;
 
 		Vec3d look = entity.getLookVec();

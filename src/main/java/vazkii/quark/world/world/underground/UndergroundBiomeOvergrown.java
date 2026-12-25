@@ -46,7 +46,7 @@ public class UndergroundBiomeOvergrown extends BasicUndergroundBiome {
 	@Override
 	public void setupConfig(String category) {
 		rootChance = ConfigHelper.loadLegacyPropChance("Root Percentage Chance", category, "Root Chance", "The chance roots will spawn", 0.025);
-		dirtChance = ConfigHelper.loadLegacyPropChance("Dirt Percentage Chance", category, "Root Chance", "The chance dirt will spawn", 0.5);
+		dirtChance = ConfigHelper.loadLegacyPropChance("Dirt Percentage Chance", category, "Dirt Chance", "The chance dirt will spawn", 0.5);
 	}
 
 }

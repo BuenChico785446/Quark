@@ -110,8 +110,6 @@ public class ReacharoundPlacing extends Feature {
 		RayTraceResult normalRes = RayTraceHandler.rayTrace(world, rayPos, ray, false);
 		
 		if (normalRes == null || normalRes.typeOfHit == RayTraceResult.Type.MISS) {
-			float leniency = 0.5F;
-			
 			rayPos = rayPos.add(0, leniency, 0);
 			RayTraceResult take2Res = RayTraceHandler.rayTrace(world, rayPos, ray, false);
 			

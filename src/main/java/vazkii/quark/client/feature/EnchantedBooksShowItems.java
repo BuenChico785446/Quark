@@ -189,7 +189,7 @@ public class EnchantedBooksShowItems extends Feature {
 			if (!s.contains("="))
 				continue;
 
-			String[] tokens = s.split("=");
+			String[] tokens = s.split("=", 2);
 			String left = tokens[0];
 			String right = tokens[1];
 

@@ -150,8 +150,8 @@ public class PathfinderMaps extends Feature {
 			try {
 				loadTradeInfo(s);
 			} catch(IllegalArgumentException e) {
-				Quark.LOG.warn("[Custom Pathfinder Maps] Error while reading custom map string \"%s\"", s);
-				Quark.LOG.warn("[Custom Pathfinder Maps] - %s", e.getMessage());
+				Quark.LOG.warn("[Custom Pathfinder Maps] Error while reading custom map string \"{}\"", s);
+				Quark.LOG.warn("[Custom Pathfinder Maps] - {}", e.getMessage());
 			}
 	}
 
@@ -253,7 +253,7 @@ public class PathfinderMaps extends Feature {
 			this.biome = biome;
 			this.level = ModuleLoader.config.getInt("Required Villager Level", category, level, 0, 10, "");
 			this.minPrice = ModuleLoader.config.getInt("Minimum Emerald Price", category, minPrice, 1, 64, "");
-			this.maxPrice = Math.max(minPrice, ModuleLoader.config.getInt("Maximum Emerald Price", category, maxPrice, 1, 64, ""));
+			this.maxPrice = Math.max(this.minPrice, ModuleLoader.config.getInt("Maximum Emerald Price", category, maxPrice, 1, 64, ""));
 			this.color = color;
 			this.name = name;
 		}

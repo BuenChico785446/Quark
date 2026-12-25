@@ -17,7 +17,8 @@ import vazkii.quark.world.feature.UndergroundBiomes;
 
 public class UndergroundBiomeSpiderNest extends BasicUndergroundBiome {
 
-	public static double floorCobwebChance, ceilingCobwebChance, caveSpiderSpawnerChance, nestCobwebChance, nestCobwebRange, cobbedstoneChance;
+	public static double floorCobwebChance, ceilingCobwebChance, caveSpiderSpawnerChance, nestCobwebChance, cobbedstoneChance;
+	public static int nestCobwebRange;
 	
 	public UndergroundBiomeSpiderNest() {
 		super(Blocks.COBBLESTONE.getDefaultState(), Blocks.COBBLESTONE.getDefaultState(), Blocks.COBBLESTONE.getDefaultState());
@@ -69,7 +70,7 @@ public class UndergroundBiomeSpiderNest extends BasicUndergroundBiome {
 		if (spawner != null)
 		spawner.getSpawnerBaseLogic().setEntityId(EntityList.getKey(e));
 		
-		int range = 3;
+		int range = nestCobwebRange;
 		for (int x = -range; x < range + 1; x++)
 			for (int y = -range; y < range + 1; y++)
 				for (int z = -range; z < range + 1; z++) {
