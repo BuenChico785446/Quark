@@ -119,9 +119,6 @@ public class PanoramaMaker extends Feature {
 			return;
 
 		if (GuiScreen.isCtrlKeyDown() && GuiScreen.isShiftKeyDown() && Minecraft.getMinecraft().currentScreen == null) {
-			takingPanorama = true;
-			panoramaStep = 0;
-
 			if (panoramaDir == null)
 				panoramaDir = new File(event.getScreenshotFile().getParentFile(), "panoramas");
 			if (!panoramaDir.exists())
@@ -140,6 +137,8 @@ public class PanoramaMaker extends Feature {
 			if (!currentDir.mkdirs())
 				return;
 
+			takingPanorama = true;
+			panoramaStep = 0;
 			event.setCanceled(true);
 			
 			ITextComponent panoramaDirComponent = new TextComponentString(currentDir.getName());

@@ -159,7 +159,7 @@ public class ColorRunes extends Feature {
 			truncate = provider.shouldTruncateColorBrightness();
 			retColor = 0xFF000000 | color;
 		} else if (doesStackHaveRune(stack)) {
-			int color = ItemRune.getColor(ItemNBTHelper.getInt(targetStack, TAG_RUNE_COLOR, 0));
+			int color = ItemRune.getColor(ItemNBTHelper.getInt(stack, TAG_RUNE_COLOR, 0));
 			retColor = 0xFF000000 | color;
 		}
 
