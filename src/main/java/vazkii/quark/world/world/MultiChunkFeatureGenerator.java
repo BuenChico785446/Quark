@@ -54,20 +54,6 @@ public abstract class MultiChunkFeatureGenerator {
 	
 	public abstract BlockPos[] getSourcesInChunk(Random random, int chunkX, int chunkZ);
 	
-	public void forEachChunkBlock(int chunkX, int chunkZ, int minY, int maxY, Consumer<BlockPos> func) {
-		BlockPos first = new BlockPos(chunkX * 16, 0, chunkZ * 16);
-		minY = Math.max(1, minY);
-		maxY = Math.min(255, maxY);
-
-		if (shouldOffset())
-			first = first.add(8, 0, 8);
-		
-		for (int x = 0; x < 16; x++)
-			for (int y = minY; y < maxY; y++)
-				for (int z = 0; z < 16; z++)
-					func.accept(first.add(x, y, z));
-	}
-	
 	public void forEachChunkBlockNear(int chunkX, int chunkZ, BlockPos center, int radiusX, int radiusZ, int minY, int maxY, Consumer<BlockPos> func) {
 		int offset = shouldOffset() ? 8 : 0;
 		int areaX = chunkX * 16 + offset;
@@ -83,12 +69,6 @@ public abstract class MultiChunkFeatureGenerator {
 			for (int y = minY; y < maxY; y++)
 				for (int z = fromZ; z <= toZ; z++)
 					func.accept(new BlockPos(x, y, z));
-	}
-
-	public boolean isInsideChunk(BlockPos pos, int chunkX, int chunkZ) {
-		int x = chunkX * 16;
-		int z = chunkZ * 16;
-		return pos.getX() > x && pos.getZ() > z && pos.getX() < (x + 16) && pos.getZ() < (z + 16); 
 	}
 
 }

@@ -1,14 +1,11 @@
 package vazkii.quark.tweaks.ai;
 
-import com.google.common.collect.Sets;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.ai.EntityAITempt;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.pathfinding.PathNavigateGround;
 
@@ -42,19 +39,6 @@ public class EntityAITemptFixed extends EntityAITempt
     private final Set<ItemStack> temptItem;
     /** Whether the entity using this AI will be scared by the tempter's sudden movement. */
     private final boolean scaredByPlayerMovement;
-
-    public EntityAITemptFixed(EntityLiving temptedEntityIn, double speedIn, Item temptItemIn, boolean scaredByPlayerMovementIn)
-    {
-        this(temptedEntityIn, speedIn, scaredByPlayerMovementIn, new ItemStack(temptItemIn));
-    }
-
-    public EntityAITemptFixed(EntityLiving temptedEntityIn, double speedIn, Set<Item> temptItemIn, boolean scaredByPlayerMovementIn) {
-        this(temptedEntityIn, speedIn, scaredByPlayerMovementIn, temptItemIn.stream().map(ItemStack::new).collect(Collectors.toSet()));
-    }
-
-    public EntityAITemptFixed(EntityLiving temptedEntityIn, double speedIn, boolean scaredByPlayerMovementIn, ItemStack temptItemIn) {
-        this(temptedEntityIn, speedIn, scaredByPlayerMovementIn, Sets.newHashSet(temptItemIn));
-    }
 
     public EntityAITemptFixed(EntityLiving temptedEntityIn, double speedIn, boolean scaredByPlayerMovementIn, Set<ItemStack> temptItemIn)
     {

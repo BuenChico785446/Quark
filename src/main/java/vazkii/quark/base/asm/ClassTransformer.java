@@ -18,7 +18,6 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import org.objectweb.asm.util.Printer;
 import org.objectweb.asm.util.Textifier;
-import org.objectweb.asm.util.TraceClassVisitor;
 import org.objectweb.asm.util.TraceMethodVisitor;
 import vazkii.quark.base.asm.mixin.QuarkMixins;
 
@@ -1005,8 +1004,6 @@ public class ClassTransformer implements IClassTransformer, Opcodes {
 
 	// BOILERPLATE BELOW ==========================================================================================================================================
 
-	private static boolean debugLog = false;
-
 	private static byte[] transform(byte[] basicClass, TransformerAction... methods) {
 		ClassReader reader;
 		try {
@@ -1017,8 +1014,6 @@ public class ClassTransformer implements IClassTransformer, Opcodes {
 
 		ClassNode node = new ClassNode();
 		reader.accept(node, 0);
-		if (debugLog)
-			log(getNodeString(node));
 
 		boolean didAnything = false;
 
@@ -1027,9 +1022,6 @@ public class ClassTransformer implements IClassTransformer, Opcodes {
 
 		if (didAnything) {
 			ClassWriter writer = new SafeClassWriter(reader, ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES, Launch.classLoader);
-			if (debugLog)
-				log(getNodeString(node));
-			debugLog = false;
 			node.accept(writer);
 			return writer.toByteArray();
 		}
@@ -1088,16 +1080,6 @@ public class ClassTransformer implements IClassTransformer, Opcodes {
 
 	private static void log(String str) {
 		LogManager.getLogger("Quark ASM").info(str);
-	}
-
-	private static String getNodeString(ClassNode node) {
-		StringWriter sw = new StringWriter();
-		PrintWriter printer = new PrintWriter(sw);
-
-		TraceClassVisitor visitor = new TraceClassVisitor(printer);
-		node.accept(visitor);
-
-		return sw.toString();
 	}
 
 	private static String getNodeString(MethodNode node) {

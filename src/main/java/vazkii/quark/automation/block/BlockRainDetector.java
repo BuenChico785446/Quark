@@ -61,7 +61,6 @@ public class BlockRainDetector extends BlockModContainer implements IQuarkBlock 
 		if (worldIn.provider.hasSkyLight()) {
 			IBlockState iblockstate = worldIn.getBlockState(pos);
 			boolean raining = worldIn.isRaining();
-			worldIn.getCelestialAngleRadians(1.0F);
 
 			if (iblockstate.getValue(INVERTED))
 				raining = !raining;

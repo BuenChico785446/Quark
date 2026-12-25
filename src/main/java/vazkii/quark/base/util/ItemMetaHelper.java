@@ -3,7 +3,6 @@ package vazkii.quark.base.util;
 import static vazkii.quark.base.Quark.LOG;
 
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -65,10 +64,6 @@ public class ItemMetaHelper {
                 .map(s -> ItemMetaHelper.getFromString(debugString, s))
                 .flatMap(Set::stream)
                 .collect(Collectors.toSet());
-    }
-
-    public static Set<ItemStack> getFromStringCollection(String debugString, Collection<String> c) {
-        return getFromStringArray(debugString, c.toArray(new String[0]));
     }
 
     public static boolean itemEqualsPair(ItemStack stack, Pair<Item, Integer> item) {

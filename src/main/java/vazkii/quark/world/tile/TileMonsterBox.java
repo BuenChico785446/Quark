@@ -20,13 +20,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TileMonsterBox extends TileMod implements ITickable {
-//	public static void main(String[] args) {
-//		Pool pool = new Pool("0.5 5-8: 0.1 minecraft:witch; 0.2 minecraft:cave_spider; 0.7 minecraft:zombie");
-//		System.out.println(pool.chance);
-//		System.out.println(pool.minCount);
-//		System.out.println(pool.maxCount);
-//	}
-
 	private int breakProgress;
 
 	@Override
@@ -94,11 +87,6 @@ public class TileMonsterBox extends TileMod implements ITickable {
 			Entity e = null;
 
 			float r_ = world.rand.nextFloat();
-//			if (r_ < 0.1)
-//				e = new EntityWitch(world);
-//			else if (r_ < 0.3)
-//				e = new EntityCaveSpider(world);
-//			else e = new EntityZombie(world);
 			double min_ = 0.0;
 			for (Map.Entry<EntityEntry, Double> entry : pool.entities.entrySet()) {
 				EntityEntry entity = entry.getKey();
@@ -131,7 +119,6 @@ public class TileMonsterBox extends TileMod implements ITickable {
 		public Pool(String source) {
 			int start = 0;
 
-//			Quark.LOG.info("Parsing chance...");
 			for (int i = start; i < source.length(); i++) {
 				if (source.charAt(i) == ' ') {
 					chance = Double.parseDouble(source.substring(start, i));
@@ -139,9 +126,7 @@ public class TileMonsterBox extends TileMod implements ITickable {
 					break;
 				}
 			}
-//			Quark.LOG.info("chance: " + chance);
 
-//			Quark.LOG.info("Parsing minCount...");
 			for (int i = start; i < source.length(); i++) {
 				if (source.charAt(i) == '-') {
 					minCount = Integer.parseInt(source.substring(start, i));
@@ -149,9 +134,7 @@ public class TileMonsterBox extends TileMod implements ITickable {
 					break;
 				}
 			}
-//			Quark.LOG.info("minCount: " + minCount);
 
-//			Quark.LOG.info("Parsing maxCount...");
 			for (int i = start; i < source.length(); i++) {
 				if (source.charAt(i) == ':') {
 					maxCount = Integer.parseInt(source.substring(start, i));
@@ -159,13 +142,11 @@ public class TileMonsterBox extends TileMod implements ITickable {
 					break;
 				}
 			}
-//			Quark.LOG.info("maxCount: " + maxCount);
 
 			while (start < source.length()) {
 				double mobChance = 0;
 				String mobId = null;
 
-//				Quark.LOG.info("Parsing mobChance...");
 				for (int i = start; i < source.length(); i++) {
 					if (source.charAt(i) == ' ') {
 						mobChance = Double.parseDouble(source.substring(start, i));
@@ -173,9 +154,7 @@ public class TileMonsterBox extends TileMod implements ITickable {
 						break;
 					}
 				}
-//				Quark.LOG.info("mobChance: " + mobChance);
 
-//				Quark.LOG.info("Parsing mobId...");
 				for (int i = start; i < source.length(); i++) {
 					if (source.charAt(i) == ';') {
 						mobId = source.substring(start, i);
@@ -183,7 +162,6 @@ public class TileMonsterBox extends TileMod implements ITickable {
 						break;
 					}
 				}
-//				Quark.LOG.info("mobId: " + mobId);
 
 				assert mobId != null;
 				entities.put(ForgeRegistries.ENTITIES.getValue(new ResourceLocation(mobId)), mobChance);

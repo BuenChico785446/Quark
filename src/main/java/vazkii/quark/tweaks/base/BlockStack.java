@@ -73,10 +73,6 @@ public class BlockStack {
         return new BlockStack(state.getBlock(), state.getBlock().getMetaFromState(state));
     }
 
-    public boolean isEmpty() {
-        return block == Blocks.AIR;
-    }
-
     public Block getBlock() {
         return block;
     }

@@ -31,7 +31,7 @@ public abstract class EmoteBase {
 	private final EmoteState state;
 	private final EntityPlayer player;
 	
-	public float timeDone, totalTime, animatedTime;
+	public float timeDone, totalTime;
 	private long lastMs;
 
 	public EmoteBase(EmoteDescriptor desc, EntityPlayer player, ModelBiped model, ModelBiped armorModel, ModelBiped armorLegsModel) {
@@ -71,7 +71,6 @@ public abstract class EmoteBase {
 		
 		long currTime = System.currentTimeMillis();
 		long timeDiff = currTime - lastMs;
-		animatedTime += timeDiff;
 		emoteManager.update(timeDiff);
 		state.save(model);
 		

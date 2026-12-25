@@ -339,18 +339,17 @@ public class BlockPipe extends BlockModContainer implements IQuarkBlock {
 
 	public enum ConnectionType implements IStringSerializable {
 
-		NONE(false, false, false),
-		PIPE(true, true, false),
-		TERMINAL(true, true, true),
-		PROP(true, false, false);
+		NONE(false, false),
+		PIPE(true, false),
+		TERMINAL(true, true),
+		PROP(true, false);
 
-		ConnectionType(boolean isSolid, boolean allowsItems, boolean isFlared) {
+		ConnectionType(boolean isSolid, boolean isFlared) {
 			this.isSolid = isSolid;
-			this.allowsItems = allowsItems;
 			this.isFlared = isFlared;
 		}
 
-		public final boolean isSolid, allowsItems, isFlared;
+		public final boolean isSolid, isFlared;
 
 		@Override
 		public String getName() {

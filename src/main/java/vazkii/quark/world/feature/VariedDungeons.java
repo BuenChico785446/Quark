@@ -73,7 +73,6 @@ public class VariedDungeons extends Feature {
 	}
 
 	public boolean couldDungeonGenerate(World worldIn, Random rand, BlockPos position) {
-		// int i = 3;
 		int j = rand.nextInt(2) + 2;
 		int k = -j - 1;
 		int l = j + 1;

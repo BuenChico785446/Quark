@@ -67,9 +67,6 @@ public class GuiConfigImport extends GuiConfigBase {
 		case 2: // Open Website
 			tryOpenWebsite(LibMisc.MOD_WEBSITE);
 			break;
-		case 3: // Open Quark Website
-			tryOpenWebsite(LibMisc.MOD_WEBSITE);
-			break;
 		}
 	}
 	

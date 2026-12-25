@@ -33,15 +33,12 @@ import java.util.WeakHashMap;
 
 public class PotionColorizer extends PotionMod {
 
-	public final int color;
-
 	public final float r;
 	public final float g;
 	public final float b;
 
 	public PotionColorizer(String name, int color, int iconIndex) {
 		super(name, true, color, iconIndex);
-		this.color = color;
 		this.r = ((color & 0xff0000) >> 16) / 255f;
 		this.g = ((color & 0xff00) >> 8) / 255f;
 		this.b = (color & 0xff) / 255f;

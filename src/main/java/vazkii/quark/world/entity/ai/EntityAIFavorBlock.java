@@ -42,10 +42,6 @@ public class EntityAIFavorBlock extends EntityAIBase {
 		this(creature, speed, (state) -> state.getBlock() == block);
 	}
 
-	public EntityAIFavorBlock(EntityCreature creature, double speed, IBlockState targetState) {
-		this(creature, speed, (state) -> state == targetState);
-	}
-
 	public boolean shouldExecute() {
 		if (runDelay > 0) {
 			--runDelay;

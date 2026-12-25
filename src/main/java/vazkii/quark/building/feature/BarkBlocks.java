@@ -37,7 +37,6 @@ public class BarkBlocks extends Feature {
 		use2x2 = loadPropBool("Use 2x2 Recipe", "Set this to true to use a 2x2 recipe instead of 3x3.", false);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public void preInit(FMLPreInitializationEvent event) {
 		bark = new BlockBark();
@@ -56,7 +55,6 @@ public class BarkBlocks extends Feature {
 		}
 
 		for (BlockBark.Variants variant : BlockBark.Variants.values()) {
-			bark.getDefaultState().withProperty(bark.getVariantProp(), variant);
 			String name = variant.getName();
 			VanillaWalls.add(name, bark, variant.ordinal(), enableWalls);
 			

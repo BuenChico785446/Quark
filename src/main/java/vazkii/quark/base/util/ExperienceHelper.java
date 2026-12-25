@@ -42,12 +42,6 @@ public class ExperienceHelper {
         return 1395 + sum(level - 30, 112, 9);
     }
 
-    public static int getXpToNextLevel(int level) {
-        int levelXP = getLevelForExperience(level);
-        int nextXP = getExperienceForLevel(level + 1);
-        return nextXP - levelXP;
-    }
-
     public static int getLevelForExperience(int targetXp) {
         int level = 0;
         while (true) {

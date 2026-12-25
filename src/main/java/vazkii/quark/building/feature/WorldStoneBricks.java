@@ -73,7 +73,6 @@ public class WorldStoneBricks extends Feature {
 				if (!variant.isEnabled())
 					continue;
 
-				world_stone_bricks.getDefaultState().withProperty(world_stone_bricks.getVariantProp(), variant);
 				String name = variant.getName();
 				VanillaWalls.add(name, world_stone_bricks, variant.ordinal(), true);
 			}

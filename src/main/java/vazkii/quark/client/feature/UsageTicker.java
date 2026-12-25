@@ -135,8 +135,6 @@ public class UsageTicker extends Feature {
 				float x = res.getScaledWidth() / 2f;
 				float y = res.getScaledHeight() - anim;
 				
-				// int armorWidth = 80;
-				// int heldWidth = 40;
 				int barWidth = 190;
 				boolean armor = slot.getSlotType() == Type.ARMOR;
 				
@@ -174,8 +172,6 @@ public class UsageTicker extends Feature {
 				GlStateManager.enableLighting();
 				mc.getRenderItem().renderItemAndEffectIntoGUI(stack, 0, 0);
 				mc.getRenderItem().renderItemOverlays(fontRenderer, stack, 0, 0);
-				// Quark.LOG.info("Stack " + stack.getDisplayName() + " (" + stack.getCount() + ") should show durability? " + stack.getItem().showDurabilityBar(stack));
-				// Quark.LOG.info("x = " + x + " & y = " + y);
 				RenderHelper.disableStandardItemLighting();
 				GlStateManager.popMatrix();
 			}

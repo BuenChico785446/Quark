@@ -12,13 +12,11 @@ package vazkii.quark.base.handler;
 
 import com.google.common.collect.BiMap;
 import net.minecraft.block.Block;
-import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.FMLLog;
 import net.minecraftforge.registries.GameData;
 import net.minecraftforge.registries.IForgeRegistryEntry;
@@ -58,10 +56,6 @@ public final class OverrideRegistryHandler {
 
 	public static void registerItem(Item item, String baseName) {
 		register(item, Items.class, baseName);
-	}
-
-	public static void registerBiome(Biome item, String baseName) {
-		register(item, Biomes.class, baseName);
 	}
 
 	public static <T extends IForgeRegistryEntry<T>> void register(T obj, Class<?> registryType, String baseName) {

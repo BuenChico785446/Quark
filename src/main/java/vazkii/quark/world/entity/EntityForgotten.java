@@ -51,12 +51,6 @@ public class EntityForgotten extends EntitySkeleton {
         this.dataManager.register(SHEATHED_ITEM, ItemStack.EMPTY);
     }
 
-//    @Override
-//    public IEntityLivingData onInitialSpawn(DifficultyInstance difficulty, IEntityLivingData livingdata) {
-//        livingdata = super.onInitialSpawn(difficulty, livingdata);
-//        return livingdata;
-//    }
-
     @Override
     public void onUpdate() {
         super.onUpdate();

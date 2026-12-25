@@ -212,7 +212,6 @@ public class EmoteSystem extends Feature {
 		GuiButton button = event.getButton();
 
 		if (button.id == EMOTE_BUTTON_START) {
-			event.getGui();
 			List<GuiButton> list = event.getButtonList();
 
 			for (GuiButton b : list)

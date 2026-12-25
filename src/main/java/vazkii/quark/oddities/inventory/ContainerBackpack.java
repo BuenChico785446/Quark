@@ -37,22 +37,6 @@ public class ContainerBackpack extends ContainerPlayer {
 	@Nonnull
 	@Override
 	public ItemStack transferStackInSlot(@Nonnull EntityPlayer playerIn, int index) {
-//		Slot slot = inventorySlots.get(index);
-//
-//		if (index >= 9 && index < 36 && slot != null && slot.getHasStack()) {
-//			ItemStack stack = slot.getStack();
-//			ItemStack origStack = stack.copy();
-//			if (!mergeItemStack(stack, 46, 73, false))
-//				return ItemStack.EMPTY;
-//
-//			if (stack.isEmpty()) slot.putStack(ItemStack.EMPTY);
-//			else slot.onSlotChanged();
-//
-//			if (origStack.getCount() == stack.getCount()) return ItemStack.EMPTY;
-//
-//			slot.onTake(playerIn, stack);
-//		}
-
 		ItemStack baseStack = ItemStack.EMPTY;
 		Slot slot = this.inventorySlots.get(index);
 

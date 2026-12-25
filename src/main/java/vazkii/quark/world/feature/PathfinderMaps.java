@@ -38,7 +38,6 @@ public class PathfinderMaps extends Feature {
 
 	public static boolean unlockAllAtOnce;
 	public static boolean multipleAtFirstUnlock;
-	public static boolean printAllBiomeNames;
 	
 	private String[] customs;
 

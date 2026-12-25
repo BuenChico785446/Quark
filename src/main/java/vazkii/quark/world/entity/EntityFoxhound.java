@@ -58,7 +58,6 @@ public class EntityFoxhound extends EntityWolf implements IMob {
 
 	public static final ResourceLocation FOXHOUND_LOOT_TABLE = new ResourceLocation("quark", "entities/foxhound");
 
-	private static final DataParameter<Boolean> TEMPTATION = EntityDataManager.createKey(EntityFoxhound.class, DataSerializers.BOOLEAN);
 	private static final DataParameter<Boolean> SLEEPING = EntityDataManager.createKey(EntityFoxhound.class, DataSerializers.BOOLEAN);
 
 	private int timeUntilPotatoEmerges = 0;
@@ -77,7 +76,6 @@ public class EntityFoxhound extends EntityWolf implements IMob {
 	protected void entityInit() {
 		super.entityInit();
 		setCollarColor(EnumDyeColor.ORANGE);
-		dataManager.register(TEMPTATION, false);
 		dataManager.register(SLEEPING, false);
 	}
 

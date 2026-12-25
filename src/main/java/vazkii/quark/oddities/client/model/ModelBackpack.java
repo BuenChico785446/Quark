@@ -7,7 +7,6 @@ import vazkii.arl.item.ModelModArmor;
  * quark_backpack - wiiv
  * Created using Tabula 7.0.0
  */
-//@SideOnly(Side.CLIENT)
 public class ModelBackpack extends ModelModArmor {
 	
 	private final ModelRenderer straps;
@@ -28,14 +27,10 @@ public class ModelBackpack extends ModelModArmor {
 		backpack = new ModelRenderer(this, 0, 0);
 		backpack.setRotationPoint(0.0F, 0.0F, 0.0F);
 		backpack.addBox(-4.0F, 0.0F, 2.0F, 8, 10, 4, 0.0F);
-//		lock = new ModelRenderer(this, 50, 4);
-//		lock.setRotationPoint(0.0F, 0.0F, 0.0F);
-//		lock.addBox(-2.0F, 4.0F, 6.0F, 4, 3, 2, 0.0F);
 
 		base.addChild(straps);
 		base.addChild(backpack);
 		base.addChild(fitting);
-//		base.addChild(lock);
 	}
 
 	@Override

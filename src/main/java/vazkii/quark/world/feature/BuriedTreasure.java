@@ -44,8 +44,6 @@ import vazkii.quark.base.lib.LibMisc;
 import vazkii.quark.base.module.Feature;
 
 import javax.annotation.Nonnull;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 
 public class BuriedTreasure extends Feature {
@@ -54,7 +52,6 @@ public class BuriedTreasure extends Feature {
 	public static final String TAG_TREASURE_MAP_DELEGATE = "Quark:TreasureMapDelegate";
 
 	public static final ImmutableSet<ResourceLocation> tablesToEdit = ImmutableSet.of(LootTableList.CHESTS_DESERT_PYRAMID, LootTableList.CHESTS_JUNGLE_TEMPLE, LootTableList.CHESTS_STRONGHOLD_CORRIDOR);
-	public static final Map<ResourceLocation, String> customPools = new HashMap<>();
 
 	public static int rarity, quality;
 
@@ -67,16 +64,12 @@ public class BuriedTreasure extends Feature {
 	@Override
 	public void preInit(FMLPreInitializationEvent event) {
 		LootFunctionManager.registerFunction(new SetAsTreasureFunction.Serializer());
-		customPools.put(PirateShips.PIRATE_CHEST_LOOT_TABLE, "quark:pirate_ship");
 	}
 	
 	@SubscribeEvent
 	public void onLootTableLoad(LootTableLoadEvent event) {
 		ResourceLocation res = event.getName();
 		if (tablesToEdit.contains(res)) {
-			if (customPools.containsKey(res))
-				customPools.get(res);
-
 			event.getTable().getPool("main").addEntry(new LootEntryItem(Items.FILLED_MAP, rarity, quality, new LootFunction[] { new SetAsTreasureFunction() }, new LootCondition[0], "quark:treasure_map"));
 		}
 	}
@@ -145,10 +138,6 @@ public class BuriedTreasure extends Feature {
 		ItemNBTHelper.setBoolean(itemstack, TAG_TREASURE_MAP_DELEGATE, false);
 
 		return itemstack;
-	}
-
-	public int xy(int x, int y) {
-		return x + y * 128;
 	}
 
 	@Override

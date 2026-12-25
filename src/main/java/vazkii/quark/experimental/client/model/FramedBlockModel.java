@@ -5,13 +5,10 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.IBakedModel;
-import net.minecraft.client.renderer.color.IBlockColor;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.client.model.BakedModelWrapper;
 import net.minecraftforge.client.model.IModel;
@@ -51,7 +48,6 @@ public class FramedBlockModel extends BakedModelWrapper<IBakedModel> {
 
 			if (!cache.containsKey(cacheId)) {
 				TextureAtlasSprite[] sprites = new TextureAtlasSprite[] { getParticleTexture() };
-				int[] tintIndices = new int[] { 0 };
 				if (texState != null && texState.getBlock() != Blocks.AIR) {
 					IBakedModel model = Minecraft.getMinecraft().getBlockRendererDispatcher().getModelForState(texState);
 					sprites[0] = model.getParticleTexture();
@@ -59,19 +55,12 @@ public class FramedBlockModel extends BakedModelWrapper<IBakedModel> {
 					List<BakedQuad> texQuads = model.getQuads(texState, side, rand);
 					if (texQuads.size() > 0) {
 						sprites = new TextureAtlasSprite[texQuads.size()];
-						tintIndices = new int[texQuads.size()];
-						for (int i = 0; i < texQuads.size(); i++) {
-							if (texQuads.get(i).hasTintIndex())
-								tintIndices[i] = texQuads.get(i).getTintIndex();
-							else
-								tintIndices[i] = -1;
-
+						for (int i = 0; i < texQuads.size(); i++)
 							sprites[i] = texQuads.get(i).getSprite();
-						}
 					}
 				}
 
-				data = new RetextureData(sprites, tintIndices);
+				data = new RetextureData(sprites);
 				cache.put(cacheId, data);
 			} else data = cache.get(cacheId);
 
@@ -83,23 +72,6 @@ public class FramedBlockModel extends BakedModelWrapper<IBakedModel> {
 		
 		return bakedModel.getQuads(state, side, rand);
 	}
-    
-    @SuppressWarnings("unused")
-	private static class FramedBlockColor implements IBlockColor {
-
-		@Override
-		public int colorMultiplier(@Nonnull IBlockState state, IBlockAccess worldIn, BlockPos pos, int tintIndex) {
-			if (state instanceof IExtendedBlockState) {
-				IExtendedBlockState extendedState = (IExtendedBlockState) state;
-				IBlockState texState = extendedState.getValue(FramedBlockCommons.STATE);
-
-			}
-				
-//			Minecraft.getMinecraft().getBlockColors().colorMultiplier(camoState, worldIn, pos, tintIndex);
-			return 0;
-		}
-		
-    }
 
 	private static class RetextureData {
 
@@ -108,20 +80,13 @@ public class FramedBlockModel extends BakedModelWrapper<IBakedModel> {
 		};
 
 		private final TextureAtlasSprite[] sprites;
-		private final int[] tintIndices;
 
-		public RetextureData(TextureAtlasSprite[] sprites, int[] tintIndices) {
+		public RetextureData(TextureAtlasSprite[] sprites) {
 			this.sprites = sprites;
-			this.tintIndices = tintIndices;
 		}
 
 		private TextureAtlasSprite getSprite(int side) {
 			return sprites[Math.min(sprites.length - 1, side)];
-		}
-
-        @SuppressWarnings("unused")
-		private int getTint(int side) {
-			return tintIndices[Math.min(tintIndices.length - 1, side)];
 		}
 
 		private IModel retextureModel(IModel model) {
