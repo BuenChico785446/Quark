@@ -3,20 +3,12 @@ package vazkii.quark.world.client.layer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.entity.RenderSkeleton;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.item.ItemStack;
-import vazkii.quark.world.client.render.RenderForgotten;
 import vazkii.quark.world.entity.EntityForgotten;
 
 public class LayerForgottenSheathedItem implements LayerRenderer<EntitySkeleton> {
-    private final RenderSkeleton renderer;
-
-    public LayerForgottenSheathedItem(RenderForgotten renderer) {
-        this.renderer = renderer;
-    }
-
     @Override
     public void doRenderLayer(EntitySkeleton entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch, float scale) {
         if (!(entity instanceof EntityForgotten)) {

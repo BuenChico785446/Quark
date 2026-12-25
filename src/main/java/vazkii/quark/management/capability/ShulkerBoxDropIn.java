@@ -11,7 +11,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
@@ -19,7 +18,7 @@ import net.minecraftforge.items.wrapper.InvWrapper;
 import vazkii.arl.util.AbstractDropIn;
 import vazkii.arl.util.ItemNBTHelper;
 
-public class ShulkerBoxDropIn extends AbstractDropIn implements ICapabilityProvider {
+public class ShulkerBoxDropIn extends AbstractDropIn {
 
 	@Override
 	public boolean canDropItemIn(EntityPlayer player, ItemStack stack, ItemStack incoming) {
@@ -89,6 +88,6 @@ public class ShulkerBoxDropIn extends AbstractDropIn implements ICapabilityProvi
 
 	@Override
 	public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
-		return capability == AbstractDropIn.DROP_IN_CAPABILITY ? (T) this : null;
+		return capability == AbstractDropIn.DROP_IN_CAPABILITY ? AbstractDropIn.DROP_IN_CAPABILITY.cast(this) : null;
 	}
 }

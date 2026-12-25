@@ -1,7 +1,5 @@
 package vazkii.quark.oddities.item;
 
-import static vazkii.quark.oddities.feature.Backpacks.backpack;
-
 import java.util.List;
 import java.util.Map;
 

@@ -3,7 +3,6 @@ package vazkii.quark.mixin.extrapotions;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiBeacon;
 import org.spongepowered.asm.mixin.Mixin;
 import vazkii.quark.base.asm.mixin.QuarkModuleToggle;
